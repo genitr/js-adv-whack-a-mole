@@ -1,0 +1,17 @@
+body {
+    color: #767676;
+}
+
+.board-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.board-col {
+  display: flex;
+  width: 150px;
+  height: 150px;
+  border: 1px solid #767676;
+}
+
+
