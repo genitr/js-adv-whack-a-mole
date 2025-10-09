@@ -233,4 +233,25 @@ describe("WhackAMole", () => {
       delaySpy.mockRestore();
     });
   });
+
+  describe("getRandomIndex", () => {
+    test("цикл выполняется при совпадении индексов", () => {
+      const obj = {
+        cells: [1, 2],
+        lastRandomIndex: 0,
+        getRandomIndex: game.getRandomIndex,
+      };
+
+      const mathRandomSpy = jest
+        .spyOn(Math, "random")
+        .mockReturnValueOnce(0.1)
+        .mockReturnValueOnce(0.6);
+      const result = obj.getRandomIndex();
+
+      expect(result).toBe(1);
+      expect(mathRandomSpy).toHaveBeenCalledTimes(2);
+
+      mathRandomSpy.mockRestore();
+    });
+  });
 });

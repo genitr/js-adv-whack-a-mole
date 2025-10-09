@@ -17,19 +17,20 @@ export default class WhackAMole {
     this.rows = rows;
     this.cols = columns;
     this.isRunning = false;
+    this.lastRandomIndex = -1;
   }
 
   addRow() {
     const row = document.createElement("div");
     row.classList.add("board-row");
-    this.container.appendChild(row);
+    this.container.append(row);
     return row;
   }
 
   addCol(element) {
     const cell = document.createElement("div");
     cell.classList.add("board-col");
-    element.appendChild(cell);
+    element.append(cell);
   }
 
   createBoard() {
@@ -49,8 +50,7 @@ export default class WhackAMole {
     this.removeAllImagesFromCell();
 
     // Выбираем случайную ячейку
-    const randomIndex = Math.floor(Math.random() * this.cells.length);
-    const randomCell = this.cells[randomIndex];
+    const randomCell = this.cells[this.getRandomIndex()];
 
     const image = document.createElement("img");
     image.src = goblinImage;
@@ -58,9 +58,19 @@ export default class WhackAMole {
     image.style.maxWidth = "100%";
     image.style.width = "auto";
 
-    randomCell.appendChild(image);
+    randomCell.append(image);
 
     return randomCell;
+  }
+
+  getRandomIndex() {
+    let randomIndex;
+    do {
+      randomIndex = Math.floor(Math.random() * this.cells.length);
+    } while (randomIndex === this.lastRandomIndex && this.cells.length > 1);
+
+    this.lastRandomIndex = randomIndex;
+    return randomIndex;
   }
 
   // Скрыть все изображения
